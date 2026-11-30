@@ -31,6 +31,8 @@ install -m644 "${ARCHIVE_KEYRING:-packaging/keys/goblin-gate-archive.gpg}" "$ROO
 curl -fsSL https://pkgs.tailscale.com/stable/debian/bookworm.noarmor.gpg -o "$ROOT/usr/share/keyrings/tailscale-archive-keyring.gpg"
 install -d "$ROOT/etc/update-motd.d"
 install -m755 packaging/motd/05-goblin-gate "$ROOT/etc/update-motd.d/05-goblin-gate"
+install -d "$ROOT/etc/logrotate.d"
+install -m644 packaging/logrotate/goblin-suricata "$ROOT/etc/logrotate.d/goblin-suricata"
 if [ -f packaging/blockpage/index.html ]; then
 	install -m644 packaging/blockpage/index.html "$ROOT/usr/share/goblin-gate/blockpage.html"
 fi

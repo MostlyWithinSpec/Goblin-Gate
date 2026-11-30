@@ -19,9 +19,12 @@ goblind re-applies the running config. The applier does not need `procps` (it us
 
 Logs: policies with logging send packets to NFLOG group 1; ulogd2 writes them to
 `/var/log/ulog/goblin.json` and goblind tails that file and Suricata's
-`/var/log/suricata/eve.json` into `data_dir/logs.db`. Rotate both files with
-logrotate (`create`, not `copytruncate`, works best; goblind follows renames and
-truncation).
+`/var/log/suricata/eve.json` into `data_dir/logs.db`. goblind follows renames and
+truncation, so either logrotate style works. The package rotates Suricata's logs
+with `/etc/logrotate.d/goblin-suricata` (weekly or at 200 MB, copytruncate: a failed
+HUP cannot leave Suricata writing to a rotated file) and diverts Debian's
+`/etc/logrotate.d/suricata` to `suricata.disabled`, because that one signals the
+stock unit's PID file.
 
 IPS (task 031): Suricata 7 is not in Debian 12 main - install `suricata` and
 `suricata-update` from **bookworm-backports**, and **disable and mask the stock

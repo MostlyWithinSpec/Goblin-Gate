@@ -1,0 +1,20 @@
+# Goblin Gate: Suricata's logs. Replaces Debian's /etc/logrotate.d/suricata
+# (diverted to suricata.disabled), which signals the stock unit's PID file:
+# goblin-suricata@<profile>.service keeps its own, so that rotation failed and
+# left uncompressed copies behind. Suricata appends to its logs, so a copy
+# and truncate is enough; the HUP lets it reopen them.
+/var/log/suricata/*.log
+/var/log/suricata/*.json
+{
+	weekly
+	maxsize 200M
+	rotate 8
+	missingok
+	notifempty
+	compress
+	copytruncate
+	sharedscripts
+	postrotate
+		systemctl kill --kill-whom=main --signal=HUP 'goblin-suricata@*.service' >/dev/null 2>&1 || true
+	endscript
+}

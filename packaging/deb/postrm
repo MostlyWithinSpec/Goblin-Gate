@@ -1,6 +1,10 @@
 #!/bin/sh
 set -e
 if [ "$1" = purge ]; then
+	# Debian's Suricata logrotate file comes back once ours (a conffile, kept
+	# on remove) is gone: both at once would rotate the same logs twice.
+	dpkg-divert --package goblin-gate --remove --rename \
+		--divert /etc/logrotate.d/suricata.disabled /etc/logrotate.d/suricata >/dev/null 2>&1 || true
 	rm -rf /var/lib/goblingate
 fi
 if [ -d /run/systemd/system ]; then

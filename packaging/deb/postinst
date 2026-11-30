@@ -16,6 +16,14 @@ fi
 chown -R suricata:suricata /var/log/suricata
 chmod 0750 /var/log/suricata
 
+# Suricata's logs rotate with /etc/logrotate.d/goblin-suricata. Debian's file
+# signals the stock unit's PID file, which goblin-suricata@ does not write:
+# the rotation failed every week and left uncompressed "*.backup" copies,
+# which nothing else reads or removes. Logrotate skips "*.disabled".
+dpkg-divert --package goblin-gate --add --rename \
+	--divert /etc/logrotate.d/suricata.disabled /etc/logrotate.d/suricata >/dev/null
+rm -f /var/log/suricata/*.json.1-*.backup /var/log/suricata/*.log.1-*.backup
+
 # nftables.service loads goblind's last ruleset at boot, before goblind runs.
 if ! grep -q 'include "/etc/nftables.d/\*.nft"' /etc/nftables.conf 2>/dev/null; then
 	[ -f /etc/nftables.conf ] && cp /etc/nftables.conf /etc/nftables.conf.goblin-orig

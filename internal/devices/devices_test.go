@@ -138,6 +138,68 @@ func TestRefreshSkipsBadNeighbours(t *testing.T) {
 	}
 }
 
+// TestRefreshIproute2StateList: iproute2 (Debian 12, 6.1) prints "state" as a
+// list of flags, not a string. The whole table used to fail to parse.
+func TestRefreshIproute2StateList(t *testing.T) {
+	dir := t.TempDir()
+	s := &Store{
+		Path: filepath.Join(dir, "devices.json"),
+		Now:  func() time.Time { return now },
+		Runner: func(_ context.Context, _ string, _ ...string) ([]byte, error) {
+			return []byte(`[{"dst":"192.168.2.37","dev":"eth0.2","state":["FAILED"]},` +
+				`{"dst":"192.168.2.21","dev":"eth0.2","lladdr":"aa:bb:cc:dd:ee:21","state":["REACHABLE"]},` +
+				`{"dst":"192.168.1.19","dev":"eth0","lladdr":"aa:bb:cc:dd:ee:19","state":["STALE"]},` +
+				`{"dst":"192.168.1.30","dev":"eth0","lladdr":"aa:bb:cc:dd:ee:30","router":null,"state":["DELAY","PROBE"]},` +
+				`{"dst":"192.168.1.40","dev":"eth0","lladdr":"aa:bb:cc:dd:ee:40","state":["INCOMPLETE"]},` +
+				`{"dst":"fe80::1","dev":"eth0","lladdr":"aa:bb:cc:dd:ee:19","router":null,"state":["STALE"]}]`), nil
+		},
+	}
+	if err := s.Refresh(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	list, _ := s.List()
+	var macs []string
+	for _, d := range list {
+		macs = append(macs, d.MAC)
+	}
+	sortStrings(macs)
+	if diff := cmp.Diff([]string{"aabbccddee19", "aabbccddee21", "aabbccddee30"}, macs); diff != "" {
+		t.Fatalf("devices (-want +got):\n%s", diff)
+	}
+}
+
+func TestNeighbourStateUnmarshal(t *testing.T) {
+	for _, tc := range []struct {
+		in   string
+		want neighbourState
+	}{
+		{`"REACHABLE"`, neighbourState{"REACHABLE"}},
+		{`["STALE"]`, neighbourState{"STALE"}},
+		{`["DELAY","PROBE"]`, neighbourState{"DELAY", "PROBE"}},
+		{`[]`, neighbourState{}},
+	} {
+		var got neighbourState
+		if err := got.UnmarshalJSON([]byte(tc.in)); err != nil {
+			t.Fatalf("%s: %v", tc.in, err)
+		}
+		if diff := cmp.Diff(tc.want, got); diff != "" {
+			t.Errorf("%s (-want +got):\n%s", tc.in, diff)
+		}
+	}
+	var bad neighbourState
+	if err := bad.UnmarshalJSON([]byte(`{"x":1}`)); err == nil {
+		t.Error("an object was accepted")
+	}
+}
+
+func sortStrings(s []string) {
+	for i := 1; i < len(s); i++ {
+		for j := i; j > 0 && s[j] < s[j-1]; j-- {
+			s[j], s[j-1] = s[j-1], s[j]
+		}
+	}
+}
+
 func TestNoNotifyOnFirstPoll(t *testing.T) {
 	dir := t.TempDir()
 	var events []string

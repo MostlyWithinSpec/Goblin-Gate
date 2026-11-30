@@ -348,10 +348,10 @@ func (s *Store) neighbours(ctx context.Context) ([]neighbour, error) {
 		return nil, err
 	}
 	var rows []struct {
-		Dst    string `json:"dst"`
-		Dev    string `json:"dev"`
-		LLAddr string `json:"lladdr"`
-		State  string `json:"state"`
+		Dst    string         `json:"dst"`
+		Dev    string         `json:"dev"`
+		LLAddr string         `json:"lladdr"`
+		State  neighbourState `json:"state"`
 	}
 	if jerr := json.Unmarshal(out, &rows); jerr != nil {
 		return nil, fmt.Errorf("devices: neighbour table: %w", jerr)
@@ -362,13 +362,32 @@ func (s *Store) neighbours(ctx context.Context) ([]neighbour, error) {
 		if mac == "" || r.Dst == "" {
 			continue
 		}
-		switch r.State {
-		case "FAILED", "INCOMPLETE":
+		if contains(r.State, "FAILED") || contains(r.State, "INCOMPLETE") {
 			continue
 		}
 		outN = append(outN, neighbour{IP: r.Dst, MAC: mac, Dev: r.Dev})
 	}
 	return outN, nil
+}
+
+// neighbourState is the "state" of an "ip -j neigh" entry. iproute2 prints
+// it as a list of flags (["REACHABLE"], ["STALE"], ["NOARP"]); a plain
+// string is accepted too.
+type neighbourState []string
+
+// UnmarshalJSON implements json.Unmarshaler.
+func (s *neighbourState) UnmarshalJSON(b []byte) error {
+	var one string
+	if err := json.Unmarshal(b, &one); err == nil {
+		*s = neighbourState{one}
+		return nil
+	}
+	var list []string
+	if err := json.Unmarshal(b, &list); err != nil {
+		return err
+	}
+	*s = list
+	return nil
 }
 
 func contains(list []string, v string) bool {
