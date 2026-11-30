@@ -1,20 +1,20 @@
 Architectures: amd64
 Codename: beta
 Components: main
-Date: Sat, 21 Nov 2026 02:51:07 +0000
+Date: Mon, 30 Nov 2026 14:29:22 +0000
 Description: Goblin Gate packages (beta channel)
 Label: Goblin Gate
 Origin: Goblin Gate
 Suite: beta
 MD5Sum:
- 8e9417d8c1f20b761d2dbc7b2cde2763            45227 main/binary-amd64/Packages
- acdc596b0f2941a98baebc1b7e0a1ccd            10319 main/binary-amd64/Packages.gz
+ 231d6f146ef5691c320670619f495572            48713 main/binary-amd64/Packages
+ 681d40de27fa2036b496ab8a55359e7e            11045 main/binary-amd64/Packages.gz
 SHA1:
- 92fcd515cb1554881e494624a3f14ab14e5203f0            45227 main/binary-amd64/Packages
- eacd5c3b9dadb652cfa3d1ea53d62ca3474d65af            10319 main/binary-amd64/Packages.gz
+ a3f7b216bce78bef15e290693e3a1c90d6d89993            48713 main/binary-amd64/Packages
+ 6f2bd8a3300c2e4a318af44f1e7e83194634f414            11045 main/binary-amd64/Packages.gz
 SHA256:
- f299374881ad38e418dbcf447047cf8ff781ca86b554d64083c78d112e8c98ae            45227 main/binary-amd64/Packages
- 24c3071a96708cbcb08eed496881fe65e672a3de3e2a81e7533a03f2101c0ecb            10319 main/binary-amd64/Packages.gz
+ aea8bd54aba021b6cad0b7fefb66f150226f27a89c8a41df6248082dc6462559            48713 main/binary-amd64/Packages
+ ab88865f37afac64e87a1ee6a7ad795fa3ffa91d3ea857bfe2440d83fef8bb76            11045 main/binary-amd64/Packages.gz
 SHA512:
- 292f794723e9f048628113a5f19411239d03624a7ce8e1870b8761061164d5a207644504281c0131c75dc782dc96fd2da2c0dc9329f756cf733bb8549e5218f5            45227 main/binary-amd64/Packages
- 17a1ec15cfdd244c2cf1bac42af0e7e56b22f3473cbc08bd0260c39327795bbc17b04ae636d621e8b014456e3ca45839a0de314f01b32d80792c51383209d1c1            10319 main/binary-amd64/Packages.gz
+ 4b7694f835a0e9e88af2a62c481750c923a4c39ae1720f590e467033af87341279528679bb19a74e504bd36dc574dfbc12cd0dfa3b473e4f8a2260ca074cfb9d            48713 main/binary-amd64/Packages
+ 43d6baa9b1eb8ec215339ac0ab627d8f34bcaf9fa4820e399023c0d127c2006793fb0846a11af0e874fcf3575733f25ced6f13b1eced7070bdf492df9ab5c8ac            11045 main/binary-amd64/Packages.gz

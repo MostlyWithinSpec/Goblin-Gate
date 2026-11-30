@@ -85,6 +85,23 @@ Description: Home Assistant integration for Goblin Gate
 
 Package: goblin-gate-plugin-homeassistant
 Architecture: amd64
+Version: 0.3.1
+Priority: optional
+Section: net
+Maintainer: Network Goblin Labs <goblin@localhost>
+Depends: goblin-gate (>= 0.3.1)
+Filename: pool/beta/goblin-gate-plugin-homeassistant_0.3.1_amd64.deb
+Size: 2205788
+MD5sum: 2c2726ecb96c6827b633b60ae624018c
+SHA1: c1de6afdad538e5173ad8ae0aecc91b4c81384fe
+SHA256: 49251d393f372271217785723086e27e9a46b4aa9acc02cd56885a38c916d8e9
+SHA512: cab3281ab4251305b4cafda7a7943bc6d8361333b85951585921bcd2b0d89e6a7ab1edd28c45dd95f9b9b13e4294c2ad00d2c151a234fb39dfe87c8a78dc3ea4
+Description: Home Assistant integration for Goblin Gate
+ Publishes WAN, gateway and box sensors, presence of chosen devices and
+ switches for chosen policies to Home Assistant over MQTT discovery.
+
+Package: goblin-gate-plugin-homeassistant
+Architecture: amd64
 Version: 0.4.0~beta.1
 Priority: optional
 Section: net
@@ -147,6 +164,23 @@ MD5sum: 3522ce351d8d81789d1407a46519a00a
 SHA1: 31c588ed5191d5a8e8ff0b20b41a3e1b63e67409
 SHA256: 97f19ad3d49dd4e38e7544248048325317b65e1b29e1182a285c5498b32616c3
 SHA512: 0844689a4998781c3efc62491af082925b8914c7ff6ee295271c436edffa17c3e7e40469b88e6cb3eb53e3bbe0e9cd4b1c56fdc9b1f3131bcb21d466a8834637
+Description: Homelab plugin for Goblin Gate
+ Keeps live address objects filled with the addresses of Proxmox VE
+ guests and Docker containers, chosen by tag, label or name.
+
+Package: goblin-gate-plugin-homelab
+Architecture: amd64
+Version: 0.3.1
+Priority: optional
+Section: net
+Maintainer: Network Goblin Labs <goblin@localhost>
+Depends: goblin-gate (>= 0.3.1)
+Filename: pool/beta/goblin-gate-plugin-homelab_0.3.1_amd64.deb
+Size: 2250452
+MD5sum: 3d7d21668e03d4fc2e9f56c282f0c128
+SHA1: 27f4330d0de6073da22ade682e9f6fbf08d642c1
+SHA256: 70a0cb7d65bdcff7113e4baf2c327991a92b10c26cfecb6d559287fdbe05d702
+SHA512: 0c4e63e9cb8e1f9189678275491c6d6a1b8b993a14378f81c00c096d6c69bf49a7bbf8fe43c07f557ee24b889adf89997af1a1b3594fa1ccce6716ec8b516731
 Description: Homelab plugin for Goblin Gate
  Keeps live address objects filled with the addresses of Proxmox VE
  guests and Docker containers, chosen by tag, label or name.
@@ -436,6 +470,23 @@ MD5sum: 25294ebb90ec6fe3ec5cd5161a3ef736
 SHA1: 95f7d17c3905de43554a7758e505c0a6f773e13c
 SHA256: 121a0f18a1980a56044218bb96d13e22de2e7d68b8746bf1856d449f38480030
 SHA512: d3dd07871f698fd42a6755694a4398639d830bec94c36784d424ca2b60b449e226f5e48704e02092b242a82236163fbbb5a98dff1e463c7ac4270793e6632864
+Description: Goblin Sentry for Goblin Gate
+ Turns IPS alerts into incidents and answers them with temporary blocks,
+ notifications and an approval queue.
+
+Package: goblin-gate-plugin-sentry
+Architecture: amd64
+Version: 0.3.1
+Priority: optional
+Section: net
+Maintainer: Network Goblin Labs <goblin@localhost>
+Depends: goblin-gate (>= 0.3.1)
+Filename: pool/beta/goblin-gate-plugin-sentry_0.3.1_amd64.deb
+Size: 2472464
+MD5sum: 138ac1c680ea422c984deb936c5cabb2
+SHA1: 6fd0ca6053cc1462f1a26560e197918815f05303
+SHA256: ca2b6111f628c50f381a7135de099b5ff870ac742b001389301adeb249ca7145
+SHA512: fb6a3f1209824408fe2c411c0797e9d0b5b5a23f5dd45df9ebceeae5988c19e09a978da9b0cf68486c688e276344be729bcac9dda641f79eb1ae15cb09638b87
 Description: Goblin Sentry for Goblin Gate
  Turns IPS alerts into incidents and answers them with temporary blocks,
  notifications and an approval queue.
@@ -886,6 +937,28 @@ MD5sum: 118d5b6b87fd0d6602a8dc782b8652d7
 SHA1: 18e6a9cd293599e96f2ae4e6f1ae6a5e04e9865c
 SHA256: 53ce4f9bf13eec301c14c1eb48335f0fcca10328e922ec5a9c477584890e9ac2
 SHA512: 4116961172e300d43c9022008bfab824859fa4bbb15e158303fb59a7f24d804781392915746b838f45fc402dbf78caa7447403f815168822ac339e7bbc53b7ed
+Description: Goblin Gate firewall
+ A home and small-office firewall and router: nftables policies, DHCP
+ (Kea), DNS with filtering (Unbound), threat feeds, Suricata IPS, a web
+ filter, application control, WireGuard and Tailscale, managed through
+ a web UI, a FortiOS-style CLI and a console menu.
+
+Package: goblin-gate
+Architecture: amd64
+Version: 0.3.1
+Priority: optional
+Section: net
+Maintainer: Network Goblin Labs <goblin@localhost>
+Installed-Size: 34356
+Depends: systemd, systemd-sysv, systemd-timesyncd, dbus, libnss-systemd, udev, iproute2, nftables, kea-dhcp4-server, unbound, dns-root-data, ulogd2, ulogd2-json, wireguard-tools, ca-certificates, apparmor, iputils-ping, tcpdump, traceroute, ethtool, unattended-upgrades, git
+Recommends: suricata (>= 7), suricata-update, tailscale, miniupnpd-nftables, nut-client, nut-server, iperf3, caddy
+Conflicts: ifupdown2, network-manager, systemd-resolved
+Filename: pool/beta/goblin-gate_0.3.1_amd64.deb
+Size: 9062812
+MD5sum: 083165747d6705010f10df597ae22bc9
+SHA1: 568ecbb991aebfd614166f1f467f760a178092d6
+SHA256: e639b587e89444d44f5d974def392ad8cc5365e9c49571de1576548e5d93fc7c
+SHA512: d6aef5a4d1462cec5c70eff8ce502e6f288c5d7c7921d3b361f4320abf118a52bb52c298136676f85177479d32f0a64a8164ee1818923f1b245745fd3d158b71
 Description: Goblin Gate firewall
  A home and small-office firewall and router: nftables policies, DHCP
  (Kea), DNS with filtering (Unbound), threat feeds, Suricata IPS, a web

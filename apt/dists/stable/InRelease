@@ -4,27 +4,27 @@ Hash: SHA256
 Architectures: amd64
 Codename: stable
 Components: main
-Date: Sat, 21 Nov 2026 02:41:44 +0000
+Date: Mon, 30 Nov 2026 14:29:16 +0000
 Description: Goblin Gate packages (stable channel)
 Label: Goblin Gate
 Origin: Goblin Gate
 Suite: stable
 MD5Sum:
- abb00e66f910d43bd8d77b19eda126f4             8175 main/binary-amd64/Packages
- 5980896fd5d266abc84bd18ee2268afe             2703 main/binary-amd64/Packages.gz
+ ee632d7e885760f646feb7965444c61d            11669 main/binary-amd64/Packages
+ f938fa07fec4f640b2808d80f45105d4             3468 main/binary-amd64/Packages.gz
 SHA1:
- cddfcc3e0c86f4f76ce916b31a082e73b3041004             8175 main/binary-amd64/Packages
- ec5c9927482b74dacc33db99f86af55a0ed05e82             2703 main/binary-amd64/Packages.gz
+ 4a143ad612ed8092c8d679d0d011c3e07b7579a5            11669 main/binary-amd64/Packages
+ 12cef17bae940e0c7c31fb95b935b7a17c1bcab4             3468 main/binary-amd64/Packages.gz
 SHA256:
- 84816cf73d9b9d1004f7e242565f78441ac1a6c4a639475fc8554aede235ab0d             8175 main/binary-amd64/Packages
- 67ae062bd64a36a0ab2c0126dad9041eaee6ac5549ed6c30b71f3a52ef89bcae             2703 main/binary-amd64/Packages.gz
+ eded583317ede59d8f7c25c1f43aa34423673ad4b4c47d7d87ad15312f6c0572            11669 main/binary-amd64/Packages
+ 98352072c6a5b6bd8f1c19cc82789a1031d59e6e9eb40ac789bc40451d7649b2             3468 main/binary-amd64/Packages.gz
 SHA512:
- 7cec014c97e88b97f9d85de264ff4338d973430c708572f9525d72344f7ecc18951c6e691f904ef22c8d18df26369651ad7b59083584e9ef65bb439a3d33346c             8175 main/binary-amd64/Packages
- 5e668665e7d34ec0957b4c22c67c57e72a33a33d2ecf87384708319d4f31f95a4beaf3e63c269d4fe5d7ba3524a6799c4ab03fdd9aae8165cb40d753509289d8             2703 main/binary-amd64/Packages.gz
+ 5a21df2e7696b2323ff37f51cd48cd9181272c8817b2522ddc609b6c41fa23ba2da3e64b47c5b2b1afbd42008aaaf0e94d409f2a3070c32074c5e6d3a004d3bc            11669 main/binary-amd64/Packages
+ 6891df5c93df457f1392ad521ad71f75bb32b711171e761ede6823e7200ce374c47c9b563a77e67ddf3e3326873b36330c6b88c364c5eb955172682350c79d03             3468 main/binary-amd64/Packages.gz
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYIAB0WIQR8M/7Pm12lbd4WFhTaRArFtFPtegUCawEE6AAKCRDaRArFtFPt
-eqaRAP9je7kG/0gZXbXn8ufSgdivsEbJYlCd37cVwV3BD6f6AQD/ZmHpBVKUak4k
-LS7n3OfhLHnYPMCO+kpEpt/DpqMSzwk=
-=vDCB
+iHUEARYIAB0WIQR8M/7Pm12lbd4WFhTaRArFtFPtegUCaw2IPAAKCRDaRArFtFPt
+ekEyAP9+wzSTE6bmTuDmmb0PPNWFnCR3e+zjRxs3rB38qrNU9AEAo+fp8NF9yM0S
+NO/nP0kfvc+VnRCFJKoiYXRyV4w1LAU=
+=WMc9
 -----END PGP SIGNATURE-----
